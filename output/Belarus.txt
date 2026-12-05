@@ -11,11 +11,11 @@ vless://b406bc51-9002-474c-beae-b194b02c91da@144.31.131.241:8443?security=realit
 vless://b6e5dc56-836f-48c1-9163-b0b0b43b647d@178.172.227.228:14430?path=%2Fvless&security=none&encryption=none&host=178.172.227.228&type=ws#🔥Join+Telegram:@Farah_VPN🟣
 vless://b6e5dc56-836f-48c1-9163-b0b0b43b647d@178.172.227.228:14430?path=/vless&security=none&encryption=none&host=178.172.227.228&type=ws#🔥Join+Telegram:@Farah_VPN🟣
 vless://b6e5dc56-836f-48c1-9163-b0b0b43b647d@178.172.227.228:14430?type=ws&host=178.172.227.228&path=/vless#🔥Join+Telegram:@Farah_VPN🟣
-vless://1af36694-b548-4b18-89a0-bc076eab4ed7@178.172.227.124:10443?encryption=none&security=none&type=tcp#BY 🇧🇾 | @Raydikalx | BB53C0
-vless://1af36694-b548-4b18-89a0-bc076eab4ed7@178.172.227.124:14430?encryption=none&host=178.172.227.124&path=%2Fvless&security=none&type=ws#BY 🇧🇾 | @Raydikalx | 010655
 vless://669b15b9-a618-47a6-ab0b-6210767ba6fd@185.66.68.201:8080?security=none&type=xhttp&path=%2F&packetEncoding=xudp&mode=auto&encryption=none#BY 🇧🇾 | @Raydikalx | 796001
 vless://8cef7621-c6f0-486e-b51d-59c30c5b0b25@95.128.71.79:14430?type=ws&host=95.128.71.79&path=/vless#BY 🇧🇾 | @Raydikalx | A0F4D9
 vless://b6e5dc56-836f-48c1-9163-b0b0b43b647d@178.172.227.228:14430?path=%2Fvless&security=none&encryption=none&host=178.172.227.228&type=ws#BY 🇧🇾 | @Raydikalx | 77CE15
+vless://1af36694-b548-4b18-89a0-bc076eab4ed7@178.172.227.124:14430?encryption=none&host=178.172.227.124&path=%2Fvless&security=none&type=ws#BY 🇧🇾 | @Raydikalx | 010655
+vless://1af36694-b548-4b18-89a0-bc076eab4ed7@178.172.227.124:10443?encryption=none&security=none&type=tcp#BY 🇧🇾 | @Raydikalx | BB53C0
 vless://1af36694-b548-4b18-89a0-bc076eab4ed7@178.172.227.124:14430?encryption=none&host=178.172.227.124&path=%2Fvless&security=none&type=ws#%F0%9F%AB%9132@oneclickvpnkeys
 vless://1af36694-b548-4b18-89a0-bc076eab4ed7@178.172.227.124:10443?#🇧🇾 Join+Telegram:@Farah_VPN 🇧🇾
 vless://1af36694-b548-4b18-89a0-bc076eab4ed7@178.172.227.124:14430?path=/vless&security=none&encryption=none&host=178.172.227.124&type=ws#[🇧🇾]t.me/v2ray_configs_pools
