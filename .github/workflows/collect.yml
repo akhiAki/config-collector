@@ -54,7 +54,14 @@ jobs:
           git add output
           if git diff --cached --quiet; then
             echo "No changes to commit."
-          else
-            git commit -m "chore: update configs $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
+            exit 0
           fi
+          git commit -m "chore: update configs $(date -u +%Y-%m-%dT%H:%MZ)"
+          # Someone may have pushed while this run was working: rebase and retry.
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push && exit 0
+            echo "Push failed (attempt $i), retrying..."
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "Could not push after 5 attempts." && exit 1
