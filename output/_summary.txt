@@ -1,0 +1,719 @@
+US	6897
+DE	3498
+NL	2284
+IR	1118
+GB	1076
+CA	1021
+RU	839
+FR	827
+TR	572
+FI	569
+HK	511
+JP	474
+SG	435
+PL	388
+SE	284
+CN	225
+IT	202
+CH	183
+XX	154
+KR	152
+ES	150
+AT	110
+LV	107
+KZ	103
+LT	96
+IN	88
+BG	78
+CZ	68
+EE	68
+AE	60
+TW	57
+IE	56
+BR	53
+RS	51
+ZA	50
+CY	50
+AU	45
+BE	33
+RO	32
+MY	29
+MD	29
+BZ	29
+BY	28
+CL	27
+VN	26
+TH	24
+DK	23
+LU	20
+NO	19
+AL	18
+CR	18
+ID	17
+MX	15
+AM	15
+GR	13
+NE	13
+UA	11
+AZ	9
+ME	9
+BA	8
+UZ	8
+PH	8
+MO	7
+IL	6
+SY	6
+NZ	6
+EG	5
+CO	5
+MK	4
+SK	4
+SI	3
+HU	3
+NG	3
+GE	3
+VI	2
+SA	2
+MT	1
+AR	1
+PT	1
+KE	1
+MN	1
+DO	1
+HR	1
+IS	1
+
+US	Newark	2488
+DE	Frankfurt am Main	1627
+NL	Amsterdam	1459
+US	Chicago	899
+GB	London	705
+CA	Toronto	691
+RU	Moscow	606
+FI	Helsinki	566
+FR	Paris	516
+DE	Frankfurt am Main (Innenstadt I)	479
+DE	Falkenstein	461
+IR	Tehrān	433
+HK	Hong Kong	432
+US	New York	393
+JP	Shibuya City	328
+US	Los Angeles	319
+SG	Singapore	316
+US	Atlanta	303
+DE	Limburg an der Lahn	285
+US	Miami	274
+US	Santa Clara	270
+DE	Nuremberg	263
+SE	Stockholm	255
+TR	Istanbul	253
+NL	Haarlem	248
+PL	Warsaw	210
+IT	Milan	188
+US	Washington D.C.	183
+TR	Başakşehir	160
+XX	-	154
+CH	Zurich	146
+RU	St Petersburg	145
+CN	Guangzhou	141
+NL	Amsterdam (Amsterdam-Zuidoost)	135
+IR	Tehran	133
+US	West Milton	133
+NL	Eygelshoven	131
+IR	Tehran (District 6)	110
+FR	Roubaix	107
+GB	Erith	104
+LV	Riga	103
+GB	Stretford (Trafford Park)	94
+AT	Vienna	93
+US	San Francisco (Financial District)	92
+NL	Amsterdam (Noord)	90
+CA	Montreal	88
+IR	Tehrān (District 3)	85
+TR	Bahçelievler	84
+DE	Estenfeld (Mühlhausen)	78
+US	Redmond	76
+US	Seattle	75
+US	Ashburn	74
+NL	Kerkrade	74
+IR	Ahvāz	74
+US	San Jose	73
+US	Reston	73
+CA	Napanee	73
+ES	Madrid	70
+LT	Vilnius	68
+FR	Gravelines	68
+KZ	Almaty	66
+CA	Montreal (Ville-Marie)	64
+IR	Zanjan	64
+US	Phoenix	59
+US	Dallas	57
+JP	Inzai (Otsuka)	57
+IE	Dublin	53
+EE	Tallinn	53
+CA	Beauharnois	50
+DE	Frankfurt am Main (Bergen-Enkheim)	49
+US	Mehlville	49
+FR	Wattrelos	46
+US	Bear	46
+ZA	Johannesburg	44
+BR	São Paulo	44
+BG	Sofia	44
+US	Marietta	44
+ES	Ciudad Lineal	43
+DE	Berlin	43
+IR	Mashhad	42
+KR	Yangcheondong	42
+CY	Nicosia	41
+DE	Karlsruhe (Nordweststadt)	40
+CZ	Praha 3	40
+JP	Minoh (Saitoaokita)	38
+US	Boaz	36
+GB	Middlesbrough	36
+US	Los Angeles (Downtown Los Angeles)	35
+US	Los Angeles (Central-Alameda)	35
+US	Clifton	34
+US	Denton	34
+US	Austin (Downtown Austin)	33
+KZ	Astana	33
+US	Charlottesville	31
+US	Notre Dame	31
+PL	Wroclaw (Krzyki)	30
+KR	Yongsan-dong	30
+RO	Bucharest	29
+SG	Singapore (Pioneer)	29
+NL	Amsterdam (Amsterdam-Oost)	29
+IN	Navi Mumbai (Rabale)	28
+LT	Šiauliai	28
+PL	Kolonia Opacz	28
+PL	Ożarów	27
+US	Tukwila	27
+MY	Kuala Lumpur	26
+US	Buffalo	26
+DE	Düsseldorf	26
+TW	Taipei	26
+FR	Aubervilliers	25
+HK	Mong Kok	25
+US	San Jose (Ballbach and SOFA)	25
+CN	Shenzhen	25
+US	Staten Island	24
+SG	Singapore (Downtown Core)	24
+PL	Warsaw (Praga-Północ)	24
+US	San Francisco (South of Market)	24
+RS	Belgrade	24
+US	Hillsboro	23
+IR	Tehrān (District 2)	23
+CA	Ottawa	23
+RS	Belgrade (New Belgrade)	23
+HK	Central	23
+KR	Chuncheon-si	23
+PL	Warsaw (Mokotów)	23
+US	Portland	22
+BG	Sofia (Old City Center)	22
+FR	Seilh	22
+IR	Karaj (Mehrshahr)	21
+FR	Marseille	21
+IN	New Delhi	21
+AU	Sydney	20
+NL	Meppel	20
+ES	Barcelona	20
+DE	Eschborn	20
+GB	Barking	20
+US	Bluffdale	20
+DE	Vogtei (Niederdorla)	20
+MD	Chisinau	19
+US	Detroit	19
+US	San Francisco (South Beach)	19
+CH	Bern	19
+US	North Bergen	19
+IR	Tehran (District 14)	19
+SG	Singapore (Loyang)	19
+US	Niagara Falls	19
+BZ	Belmopan	19
+CZ	Prague	18
+CN	Jinrongjie (Xicheng District)	18
+TR	Sancaktepe	17
+US	Dublin	17
+LU	Schieren	17
+CR	Pozos	17
+CL	Placilla (Curauma)	17
+IR	Tehrān (Tehrān Now)	17
+SG	Singapore (Hougang)	16
+AE	Dubai	16
+US	Shannon	16
+NL	Enschede	16
+US	Minkler	16
+GB	Slough	15
+RU	Moscow (Tsentralnyy administrativnyy okrug)	15
+FR	Strasbourg	15
+JP	Chiyoda City	15
+KR	Incheon	15
+US	St Louis (Downtown)	15
+BY	Bol’shoye Stiklevo	15
+US	Secaucus	15
+IN	Pune	15
+US	Boston	15
+ID	Jakarta	15
+SG	Singapore (Queenstown Estate)	14
+BE	Zaventem	14
+DE	Bad Soden am Taunus (Neuenhain)	14
+TR	Fatih	14
+US	Chicago (Loop)	14
+AL	Tirana	13
+ES	Estepona	13
+NO	Sandefjord	13
+NE	Niamey	13
+BY	Minsk	13
+AM	Yerevan	13
+AT	Klagenfurt	12
+PL	Gdansk	12
+GB	West Bromwich	12
+US	Redondo Beach	12
+RU	Rostov-on-Don	12
+TW	Taoyuan	12
+US	Fremont	11
+AE	Dubai (Al Barsha South First)	11
+GB	Maidenhead	11
+TH	Bangkok	11
+DE	Kirchberg	11
+NL	Halfweg	11
+GR	Thessaloniki	11
+HK	Kwai Chung	11
+DK	Nørre Åby	11
+TR	Ankara	10
+JP	Osaka	10
+MD	Chisinau (Râşcani)	10
+US	Wilmington	10
+BE	Mont-Saint-Guibert	10
+BZ	Belize City	10
+PL	Warsaw (Włochy)	10
+NL	Dronten	10
+IR	Qarchak	10
+US	Sulphur Springs	10
+SE	Bromma	10
+TR	Beyoğlu	9
+NL	Utrecht (Leidsche Rijn)	9
+IR	Farrāshband	9
+RU	Zelenograd (Zelenogradskiy administrativnyy okrug)	9
+KR	Seoul (Toegye-ro)	9
+GB	Fort William	9
+KR	Yongsan-dong (Hangang-daero)	9
+CH	Geneva	9
+ME	Podgorica	9
+US	San Diego	9
+US	Gunnison	9
+US	Dover	9
+AE	Abu Dhabi	9
+AU	Beaumaris	9
+DE	Karlsruhe	9
+US	Sheridan	9
+IR	Tehran (District 7)	9
+CN	Shanghai	9
+AZ	Baku (Yasamal)	8
+IN	Mumbai	8
+MX	Mérida	8
+RU	Krasnodar	8
+GB	Fareham	8
+AU	Barangaroo	8
+AE	Fujairah	8
+BG	Sofia (Rayon Mladost)	8
+NL	Utrecht (Zuid-West)	8
+PH	Pasig	8
+AE	Dubai (Nadd Hessa)	8
+US	Las Vegas	8
+US	Boardman	8
+IR	Tehrān (District 4)	7
+US	Akron	7
+DE	Munich (Ramersdorf-Perlach)	7
+IR	Tehran (District 12)	7
+US	Charlotte	7
+KR	Mapo-gu	7
+US	Warrenton	7
+MO	Zhuojiacun	7
+TR	Osmangazi	7
+IR	Pardīs	7
+UZ	Tashkent	7
+VN	Ho Chi Minh City	7
+JP	Shinagawa	7
+RU	Yevpatoriya	7
+US	Leawood	7
+CY	Nicosia (Agioi Omologites)	7
+US	Dulles	6
+DE	Düsseldorf (Stadtbezirk IX)	6
+UA	Kyiv	6
+CA	Vancouver	6
+SY	Damascus	6
+US	Columbus	6
+US	Kansas City	6
+NL	Abcoude	6
+TH	Trang	6
+RU	Khimki	6
+SE	Spånga	6
+NZ	Wellington (Thorndon)	6
+GB	Portsmouth	6
+EE	Narva	6
+CZ	Mašťov	6
+NL	Assen	6
+TW	Xihu	6
+NL	Lelystad-Haven	6
+GB	Archway	6
+MX	Mexico City	6
+GB	Gosport	6
+DE	Markt Schwaben	6
+CA	Vancouver (Central Vancouver)	6
+DE	Schorfheide (Werbellin)	6
+AU	Alexandria	5
+EG	Cairo	5
+TR	Paşaköy	5
+DK	Ballerup Municipality	5
+DE	Munich	5
+US	San Francisco	5
+GB	Downham Market	5
+NL	Naaldwijk	5
+CL	Santiago	5
+US	Alpharetta	5
+DE	Bad Soden am Taunus	5
+IN	Bengaluru	5
+AL	Labinot-Fushë	5
+TR	Ataşehir	5
+IT	Siziano	5
+PL	Wroclaw (Fabryczna)	5
+JP	Shinagawa (Higashishinagawa)	5
+EE	Jõhvi	5
+JP	Osaka (Shiromi)	5
+ZA	Cape Town	5
+CN	Nanjing	5
+NO	Oslo	4
+CA	Toronto (Etobicoke)	4
+US	Denver	4
+US	Phoenix (Southbank)	4
+LV	Riga (Latgales priekšpilsēta)	4
+KR	Cheongju-si (Seowon-gu)	4
+MK	Skopje	4
+KR	Seongnam-si (Buljeong-ro)	4
+CN	Wenquan	4
+US	Whitehall	4
+TW	Taichung	4
+BA	Sarajevo	4
+BE	Antwerp	4
+FR	Saint-Denis	4
+US	Council Bluffs	4
+NL	Amsterdam (Amsterdam City Centre)	4
+GB	Beckenham (Elmers End)	4
+US	Belmont	4
+SE	Kista	4
+CO	Bogotá	4
+IR	Qeshlāq	4
+IR	Tehrān (District 1)	4
+GB	Southport	4
+CH	Aire-la-Ville	4
+CA	Côte-Saint-Luc	4
+US	Manassas	4
+RU	Khabarovsk	4
+BG	Burgas (Burgas Center)	4
+US	Austin (Four Points Centre)	4
+PL	Wyszków	4
+SG	Singapore (Bishan)	4
+US	Charlotte (Oakview Terrace)	4
+VN	Hanoi	4
+RS	Belgrade (Vračar)	4
+CH	Rümlang	4
+PL	Wroclaw	4
+DE	Cologne (Innenstadt, Cologne)	4
+BR	Osasco (Parque Industrial Mazzei)	4
+DE	Berlin (Charlottenburg-Wilmersdorf)	4
+DE	Nuremberg (West)	4
+US	Hanover (Cedar Knolls)	4
+CN	Kunming	4
+CL	Curicó	4
+SG	Singapore (Somapah)	4
+BA	Novi Travnik	4
+US	Seattle (Downtown Seattle)	4
+HK	Lo Wu	4
+TW	Xindian District	4
+CN	Hefei	4
+CN	Qingyuan	4
+US	Abbeville	4
+CN	Guancheng	4
+CN	Pengpu (Baoshan Qu)	3
+GB	London (Willesden)	3
+RU	Belyaninovo	3
+IL	Tel Aviv	3
+GB	Sileby	3
+DE	Neu-Isenburg (Zeppelinheim)	3
+SI	Ljubljana	3
+DK	Hjørring	3
+IE	Dublin (Cherry Orchard)	3
+DE	Berlin (Bezirk Mitte)	3
+BE	Braine-l'Alleud	3
+CA	Devon	3
+AE	Ruwais (Ghiyathi)	3
+SE	Edsbro	3
+US	Indian Wells	3
+NG	Abuja	3
+IR	Shiraz	3
+HK	Lau Fau Shan	3
+SK	Bratislava	3
+GB	Tilehurst	3
+US	San Francisco (Mission San Rafael)	3
+ES	San Sebastián de los Reyes	3
+GE	Tbilisi (Vake-Saburtalo)	3
+TR	Karşıyaka	3
+IR	Naşrābād	3
+PL	Warsaw (Śródmieście)	3
+JP	Koto-ku	3
+NL	Alkmaar	3
+RU	Kursk	3
+PL	Poznan (Nowe Miasto)	3
+BR	Barra da Tijuca	3
+GB	London (Charing Cross)	3
+US	Salt Lake City	3
+DE	Oberasbach (Kreutles)	3
+IR	Yazd (Safaeih)	3
+HK	Kwun Tong	3
+CA	Tilbury	3
+US	East Hampton	3
+IR	Tehrān (District 17)	3
+AT	Vienna (Floridsdorf)	3
+IR	Mashhad (Ebrāhīmābād)	3
+TW	Neili	3
+UA	Ukrayinka	3
+US	Beltsville	3
+AE	Warisan	3
+DE	Bad Staffelstein	2
+GB	Snettisham	2
+SE	Sölvesborg	2
+KR	Seoul (Dobong-ro 81-gil)	2
+IN	Nagercoil (Puthukudierupu)	2
+DE	Lehrberg	2
+GB	Stretford	2
+GB	Newport	2
+RO	Voluntari	2
+IR	Yazd (Javad Al Aeme)	2
+TH	Bang Rakam	2
+NL	Amsterdam (Westpoort)	2
+IR	Kāshmar	2
+HK	Wan Chai	2
+NL	Roosendaal	2
+IL	Haifa	2
+LU	Luxembourg	2
+NO	Oslo (Bjerke)	2
+IT	Figino	2
+US	Monroe	2
+US	Broomfield (Interlocken)	2
+DE	Munich (Moosach)	2
+US	Bend	2
+GB	London (City of London)	2
+RU	Kazan’	2
+SE	Hudiksvall (Östra Hudiksvall)	2
+DE	Schwalmstadt	2
+IR	Eslāmābād	2
+HU	Budapest (XIII. kerület)	2
+US	Doral	2
+VI	Cruz Bay	2
+IR	Tehran (District 3)	2
+DK	Rødding	2
+US	Austin (North Burnet)	2
+GB	Leyton	2
+VN	Quận Bốn	2
+RU	Shergino	2
+CZ	Kněževes (Praha 6)	2
+NL	Amsterdam (Amsterdam-Zuid)	2
+KZ	Ekibastuz	2
+US	Ogden	2
+US	Redwood City	2
+GB	Wolverhampton	2
+CZ	Veselí nad Lužnicí	2
+DE	Eisenach	2
+NL	Zaandam	2
+PL	Głowno	2
+IN	Navi Mumbai (Panvel)	2
+RU	Nizhnevartovsk	2
+RU	Nekrasovka (Nekrasovka District)	2
+AM	Arinj	2
+EE	Tallinn (Kesklinna linnaosa)	2
+RU	Novoivanovskoye	2
+HK	San Po Kong	2
+IR	Tehran (District 8)	2
+SE	Hägersten	2
+CY	Káto Lakatámeia	2
+RU	Kenzhe	2
+DK	Copenhagen	2
+NL	Dedemsvaart	2
+IR	Ahvāz (Enghelab)	2
+DE	Waldbrunn	2
+FI	Porvoo	2
+DE	Aachen (Aachen-Mitte)	2
+AE	Abu Dhabi (Al Rahah)	2
+SA	Jeddah (Al Fayha'a)	2
+US	Denver (Central)	2
+KZ	Almaty (Jetysu District)	2
+MY	Bayan Lepas (Bayan Baru)	2
+US	Middleton (Business Park)	2
+US	Mountain View	2
+US	San Gabriel	2
+GB	Kettering	2
+RU	Avdon	2
+CA	Toronto (Old Toronto)	2
+BE	Brussels	2
+AU	Huntingwood	2
+IN	Jaipur (Shiva Colony)	2
+SG	West Coast Village	2
+IT	Palermo	2
+US	East Los Angeles	2
+BR	Jundiaí	2
+IR	Kermān	2
+US	Auburn	2
+SG	Eunos	2
+US	Redwood City (Redwood Shores)	2
+US	Oakland (Downtown Oakland)	2
+UA	Kyiv (Shevchenkivs'kyi district)	2
+IR	Tabriz (Amir Khiz)	2
+NL	Oude Meer	2
+US	Inglewood (Westchester)	2
+US	Cleveland	2
+CA	Vancouver (Central)	2
+TR	Esenyurt	2
+US	Palos Verdes Estates	2
+IT	Soci	2
+IR	Arak	2
+US	Asheville	2
+US	Flatlands	2
+KR	Seongnam-si (Geumto-ro)	2
+SG	Sembawang Estate	2
+VN	Quận Ba	2
+EE	Tallinn (Lasnamäe linnaosa)	2
+VN	Cầu Diễn	2
+TW	Kaohsiung City	2
+US	Richardson	2
+VN	Hà Đông	2
+JP	Shinagawa (Futaba)	2
+GB	Cardiff	1
+US	Arlington Heights	1
+IN	Chennai	1
+PL	Warsaw (Ursynów)	1
+JP	Suita	1
+IT	Codogno	1
+AU	Mascot	1
+NL	Duivendrecht	1
+IL	Ashdod	1
+ES	El Arahal	1
+MT	Birkirkara	1
+VN	Quận Bình Thạnh	1
+AR	Buenos Aires (Belgrano)	1
+AT	Graz	1
+SK	Bratislava (Old Town)	1
+HU	Budapest (III. kerület)	1
+MY	Cyberjaya	1
+CH	Bülach	1
+CL	Viña del Mar	1
+TH	Suan Luang (Khwaeng Prawet)	1
+RU	Moscow (Vostochnoye Degunino District)	1
+GB	Norbiton	1
+IT	Pratolungo	1
+ZA	Johannesburg (Blackheath)	1
+GR	Athens	1
+TH	Lat Phrao (Khwaeng Khlong Chan)	1
+DE	Saarbrücken (Mitte)	1
+AT	Vienna (Liesing)	1
+PL	Lodz (Widzew)	1
+KR	Yeongcheon-si (Gyochon-dong)	1
+PL	Gdansk (Letnica)	1
+PT	Lisbon	1
+TH	Waeng	1
+HK	Causeway Bay	1
+US	Fredericksburg	1
+IR	Kerman	1
+RU	Neftegorsk	1
+US	Colorado Springs (Northeast Colorado Springs)	1
+JP	Sapporo	1
+GB	Ladywell	1
+TR	Ümraniye	1
+CN	Huamu (Pudong Xinqu)	1
+FR	Lyon	1
+US	Los Angeles (Downtown)	1
+JP	Koto-ku (Toyosu)	1
+KE	Nairobi	1
+TH	Din Daeng (Khwaeng Din Daeng)	1
+CN	Yanguan	1
+US	St Louis	1
+US	Chelsea	1
+VN	Thành Phố Thủ Dầu Một	1
+IR	Hashatjīn	1
+IR	Tehrān (District 22)	1
+IR	Rāmsheh	1
+US	Durham	1
+DE	Langen	1
+HK	Kau Wa Keng	1
+RO	Bacau	1
+IR	Shahr-e Jadīd-e Lār	1
+IR	Ahvāz (District 1)	1
+US	Kalispell	1
+SG	Novena	1
+IR	Gorgan	1
+ID	Kutoarjo	1
+US	Eagan	1
+RU	Naberezhnye Chelny	1
+TR	Menderes	1
+UZ	Bukhara	1
+HK	Fo Tan	1
+KR	Gangnam-gu	1
+TH	Bang Rak	1
+IN	Warangal	1
+US	Cutler Bay	1
+CO	Bogotá (Suba)	1
+RU	Moscow (North-Western Administrative Okrug)	1
+JP	Yokohama (1-chōme)	1
+US	Ann Arbor (Bryant Pattengill East)	1
+IN	Jaipur	1
+RU	Tyumen	1
+HK	Tsuen Wan	1
+US	Wilmington (Mid-town Brandywine)	1
+US	Orlando	1
+VN	Quận Một	1
+US	Kent	1
+FR	Poitiers	1
+SG	Singapore (Jurong West)	1
+VN	Trung Phụng	1
+IN	Hyderabad	1
+KR	Seoul	1
+IN	Bhopal	1
+HK	Kowloon Bay	1
+GB	Clapham Junction	1
+CN	Haidian (Haidian Qu)	1
+GR	Skala Fourkas	1
+CN	Taohua	1
+VN	Phúc Lợi	1
+MN	Ulaanbaatar	1
+HK	Sheung Wan	1
+FR	Thenon	1
+NL	Haarlem (Haarlemmerbuurt-Oost)	1
+DO	Santiago de los Caballeros	1
+DE	Gelnhausen (Höchst)	1
+VN	Nhà Bè	1
+IT	Piano di Conca	1
+SG	Singapore (Outram)	1
+US	Troutdale	1
+US	El Segundo	1
+CA	Vaughan (Woodbridge)	1
+CR	San Pedro (Roosevelt)	1
+US	San Jose (Downtown San Jose)	1
+RU	Moscow (Vostochnyy administrativnyy okrug)	1
+LU	Bissen	1
+US	Jacksonville (Deerwood)	1
+CA	Kelowna	1
+US	South Bend	1
+HR	Zagreb	1
+VN	Phúc Điền (Phú Diễn)	1
+KR	Anyang-si	1
+US	Boca Raton	1
+TR	Arnavutköy	1
+MX	Fuentes del Valle	1
+IS	Hafnarfjordur	1
+KR	Busan	1
+GB	Stoke-on-Trent	1
+AZ	Baku	1
+US	Sterling	1
+RU	Yekaterinburg	1
+FI	Joensuu	1
+ID	South Tangerang	1
