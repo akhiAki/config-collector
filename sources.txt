@@ -1,0 +1,4 @@
+# One subscription URL per line (raw text files on GitHub). Up to 30.
+# Lines starting with # are ignored.
+# Example:
+# https://raw.githubusercontent.com/USER/REPO/main/configs.txt
