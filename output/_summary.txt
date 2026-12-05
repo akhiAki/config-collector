@@ -1,15 +1,15 @@
-United States	6887
-Germany	3493
-The Netherlands	2300
-Iran	1117
-United Kingdom	1074
-Canada	1019
-France	837
-Russia	835
+United States	6940
+Germany	3457
+The Netherlands	2297
+Iran	1119
+United Kingdom	1075
+Canada	1025
+Russia	840
+France	830
+Finland	574
 Turkey	572
-Finland	571
-Hong Kong	512
-Japan	469
+Hong Kong	513
+Japan	467
 Singapore	433
 Poland	393
 Sweden	284
@@ -17,19 +17,19 @@ China	225
 Italy	203
 Switzerland	184
 Unknown	154
-South Korea	153
+South Korea	151
 Spain	150
-Kazakhstan	114
 Austria	110
-Latvia	106
+Latvia	107
+Kazakhstan	104
 Lithuania	96
 India	87
 Bulgaria	78
-Czechia	68
-Estonia	66
-United Arab Emirates	59
-Taiwan	57
+Czechia	67
+Estonia	67
+United Arab Emirates	60
 Ireland	56
+Taiwan	54
 Brazil	53
 Serbia	51
 South Africa	50
@@ -40,15 +40,15 @@ Romania	32
 Malaysia	29
 Moldova	29
 Belize	29
-Belarus	28
-Chile	27
+Chile	26
+Belarus	26
 Vietnam	25
 Thailand	24
 Denmark	23
-Luxembourg	20
+Luxembourg	21
 Norway	19
-Albania	18
 Costa Rica	18
+Albania	17
 Indonesia	17
 Mexico	15
 Armenia	15
@@ -70,9 +70,9 @@ North Macedonia	4
 Slovakia	4
 Slovenia	3
 Hungary	3
+Nigeria	3
 Georgia	3
 U.S. Virgin Islands	2
-Nigeria	2
 Saudi Arabia	2
 Malta	1
 Argentina	1
@@ -83,75 +83,75 @@ Dominican Republic	1
 Croatia	1
 Iceland	1
 
-United States	Newark	2472
-Germany	Frankfurt am Main	1627
-The Netherlands	Amsterdam	1476
-United States	Chicago	900
-United Kingdom	London	704
-Canada	Toronto	691
-Russia	Moscow	608
-Finland	Helsinki	568
-France	Paris	518
+United States	Newark	2486
+Germany	Frankfurt am Main	1599
+The Netherlands	Amsterdam	1473
+United States	Chicago	921
+United Kingdom	London	705
+Canada	Toronto	696
+Russia	Moscow	593
+Finland	Helsinki	571
+France	Paris	517
 Germany	Frankfurt am Main (Innenstadt I)	478
-Germany	Falkenstein	464
-Iran	Tehrān	453
-Hong Kong	Hong Kong	430
-United States	New York	396
-United States	Los Angeles	333
-Japan	Shibuya City	322
-Singapore	Singapore	317
+Germany	Falkenstein	462
+Iran	Tehrān	434
+Hong Kong	Hong Kong	431
+United States	New York	398
+Japan	Shibuya City	321
+United States	Los Angeles	319
+Singapore	Singapore	315
 United States	Atlanta	303
-Germany	Limburg an der Lahn	280
 United States	Santa Clara	278
+Germany	Limburg an der Lahn	277
 United States	Miami	274
 Germany	Nuremberg	263
 Sweden	Stockholm	255
 Turkey	Istanbul	253
-The Netherlands	Haarlem	248
-Poland	Warsaw	212
+The Netherlands	Haarlem	247
+Poland	Warsaw	213
 Italy	Milan	189
 United States	Washington D.C.	168
 Turkey	Başakşehir	160
+Russia	St Petersburg	159
 Unknown	-	154
 Switzerland	Zurich	146
+United States	West Milton	143
 China	Guangzhou	141
-Russia	St Petersburg	139
 The Netherlands	Amsterdam (Amsterdam-Zuidoost)	135
 Iran	Tehran	133
-United States	West Milton	133
 The Netherlands	Eygelshoven	131
-Iran	Tehran (District 6)	108
-France	Roubaix	108
-United Kingdom	Erith	102
-Latvia	Riga	102
+Iran	Tehran (District 6)	110
+France	Roubaix	107
+Latvia	Riga	103
+United Kingdom	Erith	101
 United Kingdom	Stretford (Trafford Park)	95
 Austria	Vienna	93
 United States	San Francisco (Financial District)	92
-The Netherlands	Amsterdam (Noord)	89
+The Netherlands	Amsterdam (Noord)	88
 Canada	Montreal	87
 Iran	Tehrān (District 3)	85
 Turkey	Bahçelievler	84
-Kazakhstan	Almaty	77
 United States	Redmond	76
-France	Gravelines	75
+The Netherlands	Kerkrade	75
 Germany	Estenfeld (Mühlhausen)	75
+Iran	Ahvāz	74
 United States	San Jose	73
-Canada	Napanee	73
-The Netherlands	Kerkrade	73
 United States	Reston	72
+Canada	Napanee	72
 United States	Seattle	70
 Spain	Madrid	70
+United States	Ashburn	69
+France	Gravelines	69
 Lithuania	Vilnius	68
-United States	Phoenix	67
-United States	Ashburn	67
-Canada	Montreal (Ville-Marie)	64
+Kazakhstan	Almaty	67
 Iran	Zanjan	64
-United States	Dallas	58
-Iran	Ahvāz	57
-Japan	Inzai (Otsuka)	56
+United States	Phoenix	64
+Canada	Montreal (Ville-Marie)	63
+United States	Dallas	60
+Japan	Inzai (Otsuka)	57
 Ireland	Dublin	53
-Estonia	Tallinn	51
-Canada	Beauharnois	50
+Estonia	Tallinn	52
+Canada	Beauharnois	51
 Germany	Frankfurt am Main (Bergen-Enkheim)	49
 United States	Mehlville	49
 France	Wattrelos	46
@@ -160,59 +160,60 @@ South Africa	Johannesburg	44
 Brazil	São Paulo	44
 Bulgaria	Sofia	44
 Spain	Ciudad Lineal	43
-South Korea	Yangcheondong	43
 Germany	Berlin	43
 Iran	Mashhad	42
-Germany	Karlsruhe (Nordweststadt)	42
+United States	Marietta	42
+South Korea	Yangcheondong	42
 Cyprus	Nicosia	41
-United States	Marietta	41
+Germany	Karlsruhe (Nordweststadt)	40
 Czechia	Praha 3	40
-Japan	Minoh (Saitoaokita)	40
+Japan	Minoh (Saitoaokita)	38
+United States	Los Angeles (Downtown Los Angeles)	36
 United States	Boaz	36
 United Kingdom	Middlesbrough	36
-United States	Los Angeles (Downtown Los Angeles)	35
 United States	Los Angeles (Central-Alameda)	35
-United States	Austin (Downtown Austin)	35
 United States	Clifton	34
 United States	Denton	34
+United States	Austin (Downtown Austin)	33
 Kazakhstan	Astana	33
-United States	Charlottesville	32
+United States	Charlottesville	31
 United States	Notre Dame	31
 Poland	Wroclaw (Krzyki)	30
 South Korea	Yongsan-dong	30
 Romania	Bucharest	29
+Singapore	Singapore (Pioneer)	29
 The Netherlands	Amsterdam (Amsterdam-Oost)	29
-Singapore	Singapore (Pioneer)	28
 India	Navi Mumbai (Rabale)	28
 Lithuania	Šiauliai	28
 Poland	Kolonia Opacz	28
-United States	San Jose (Ballbach and SOFA)	28
 Poland	Ożarów	27
 United States	Tukwila	27
 Malaysia	Kuala Lumpur	26
 United States	Buffalo	26
-Hong Kong	Central	26
+Hong Kong	Mong Kok	26
 Taiwan	Taipei	26
 France	Aubervilliers	25
-Hong Kong	Mong Kok	25
-Poland	Warsaw (Mokotów)	25
 Germany	Düsseldorf	25
+United States	Chelsea	25
 China	Shenzhen	25
 United States	Staten Island	24
 Singapore	Singapore (Downtown Core)	24
 Poland	Warsaw (Praga-Północ)	24
 United States	San Francisco (South of Market)	24
 South Korea	Chuncheon-si	24
+Poland	Warsaw (Mokotów)	24
 Serbia	Belgrade	24
+United States	San Jose (Ballbach and SOFA)	24
 United States	Hillsboro	23
 Iran	Tehrān (District 2)	23
+Canada	Ottawa	23
 Serbia	Belgrade (New Belgrade)	23
-Canada	Ottawa	22
+France	Marseille	22
 United States	Portland	22
+Hong Kong	Central	22
 Bulgaria	Sofia (Old City Center)	22
 France	Seilh	22
 Iran	Karaj (Mehrshahr)	21
-France	Marseille	21
 India	New Delhi	21
 Australia	Sydney	20
 The Netherlands	Meppel	20
@@ -226,25 +227,25 @@ United States	Detroit	19
 United States	San Francisco (South Beach)	19
 United States	North Bergen	19
 Iran	Tehran (District 14)	19
+Singapore	Singapore (Loyang)	19
 Germany	Eschborn	19
 United States	Niagara Falls	19
 Belize	Belmopan	19
 Czechia	Prague	18
-Singapore	Singapore (Loyang)	18
+Luxembourg	Schieren	18
 China	Jinrongjie (Xicheng District)	18
 Turkey	Sancaktepe	17
 United States	Dublin	17
-Luxembourg	Schieren	17
 Costa Rica	Pozos	17
-Chile	Placilla (Curauma)	17
 Iran	Tehrān (Tehrān Now)	17
+United States	Minkler	17
 Singapore	Singapore (Hougang)	16
+United Arab Emirates	Dubai	16
 United States	Shannon	16
 The Netherlands	Enschede	16
-United States	Minkler	16
+Chile	Placilla (Curauma)	16
 United Kingdom	Slough	15
 Russia	Moscow (Tsentralnyy administrativnyy okrug)	15
-United Arab Emirates	Dubai	15
 France	Strasbourg	15
 Japan	Chiyoda City	15
 South Korea	Incheon	15
@@ -258,15 +259,14 @@ Belgium	Zaventem	14
 Germany	Bad Soden am Taunus (Neuenhain)	14
 Turkey	Fatih	14
 United States	Chicago (Loop)	14
-Albania	Tirana	13
 Poland	Gdansk	13
+United Kingdom	West Bromwich	13
 Spain	Estepona	13
 Norway	Sandefjord	13
 Niger	Niamey	13
-Belarus	Minsk	13
 Armenia	Yerevan	13
+Albania	Tirana	12
 Austria	Klagenfurt	12
-United Kingdom	West Bromwich	12
 United States	Redondo Beach	12
 Russia	Rostov-on-Don	12
 Taiwan	Taoyuan	12
@@ -274,16 +274,16 @@ United States	Fremont	11
 United Arab Emirates	Dubai (Al Barsha South First)	11
 United Kingdom	Maidenhead	11
 Thailand	Bangkok	11
-Germany	Kirchberg	11
 The Netherlands	Halfweg	11
+Belarus	Minsk	11
 United States	Boston	11
 Greece	Thessaloniki	11
 Hong Kong	Kwai Chung	11
 Denmark	Nørre Åby	11
 Turkey	Ankara	10
-South Korea	Yongsan-dong (Hangang-daero)	10
 Japan	Osaka	10
 Moldova	Chisinau (Râşcani)	10
+Germany	Kirchberg	10
 United States	Wilmington	10
 Belgium	Mont-Saint-Guibert	10
 Belize	Belize City	10
@@ -293,11 +293,12 @@ Iran	Qarchak	10
 Sweden	Bromma	10
 Turkey	Beyoğlu	9
 The Netherlands	Utrecht (Leidsche Rijn)	9
+Iran	Tehrān (District 4)	9
 Iran	Farrāshband	9
-United States	Phoenix (Southbank)	9
 Russia	Zelenograd (Zelenogradskiy administrativnyy okrug)	9
 South Korea	Seoul (Toegye-ro)	9
 United Kingdom	Fort William	9
+South Korea	Yongsan-dong (Hangang-daero)	9
 Switzerland	Geneva	9
 Montenegro	Podgorica	9
 United States	San Diego	9
@@ -325,6 +326,7 @@ United States	Akron	7
 Germany	Düsseldorf (Stadtbezirk IX)	7
 Germany	Munich (Ramersdorf-Perlach)	7
 Iran	Tehran (District 12)	7
+Canada	Vancouver	7
 United States	Charlotte	7
 India	Mumbai	7
 South Korea	Mapo-gu	7
@@ -341,7 +343,6 @@ United States	Leawood	7
 Cyprus	Nicosia (Agioi Omologites)	7
 United States	Dulles	6
 Ukraine	Kyiv	6
-Canada	Vancouver	6
 Syria	Damascus	6
 United States	Columbus	6
 United States	Kansas City	6
@@ -352,7 +353,6 @@ Sweden	Spånga	6
 New Zealand	Wellington (Thorndon)	6
 United Kingdom	Portsmouth	6
 Estonia	Narva	6
-Czechia	Mašťov	6
 The Netherlands	Assen	6
 Taiwan	Xihu	6
 The Netherlands	Lelystad-Haven	6
@@ -376,13 +376,13 @@ Germany	Bad Soden am Taunus	5
 India	Bengaluru	5
 Albania	Labinot-Fushë	5
 Turkey	Ataşehir	5
+Czechia	Mašťov	5
 Italy	Siziano	5
 Poland	Wroclaw (Fabryczna)	5
 Japan	Shinagawa (Higashishinagawa)	5
 Estonia	Jõhvi	5
 Japan	Osaka (Shiromi)	5
 South Africa	Cape Town	5
-Iran	Tehrān (District 4)	5
 China	Nanjing	5
 Norway	Oslo	4
 Canada	Toronto (Etobicoke)	4
@@ -430,6 +430,7 @@ Bosnia and Herzegovina	Novi Travnik	4
 United States	Seattle (Downtown Seattle)	4
 Hong Kong	Lo Wu	4
 Taiwan	Xindian District	4
+United States	Minneapolis	4
 China	Hefei	4
 China	Qingyuan	4
 United States	Abbeville	4
@@ -438,6 +439,7 @@ China	Pengpu (Baoshan Qu)	3
 United Kingdom	London (Willesden)	3
 Russia	Belyaninovo	3
 Israel	Tel Aviv	3
+United States	Phoenix (Southbank)	3
 United Kingdom	Sileby	3
 Germany	Neu-Isenburg (Zeppelinheim)	3
 Slovenia	Ljubljana	3
@@ -449,6 +451,7 @@ Canada	Devon	3
 United Arab Emirates	Ruwais (Ghiyathi)	3
 Sweden	Edsbro	3
 United States	Indian Wells	3
+Nigeria	Abuja	3
 Iran	Shiraz	3
 Hong Kong	Lau Fau Shan	3
 The Netherlands	Zaandam	3
@@ -470,13 +473,13 @@ United Kingdom	London (Charing Cross)	3
 United States	Salt Lake City	3
 Germany	Oberasbach (Kreutles)	3
 Iran	Yazd (Safaeih)	3
+Hong Kong	Kwu Tung	3
 Hong Kong	Kwun Tong	3
 Canada	Tilbury	3
 United States	East Hampton	3
 Iran	Tehrān (District 17)	3
 Austria	Vienna (Floridsdorf)	3
 Iran	Mashhad (Ebrāhīmābād)	3
-Taiwan	Neili	3
 Ukraine	Ukrayinka	3
 United States	Beltsville	3
 United Arab Emirates	Warisan	3
@@ -507,7 +510,6 @@ United Kingdom	London (City of London)	2
 Russia	Kazan’	2
 Sweden	Hudiksvall (Östra Hudiksvall)	2
 Germany	Schwalmstadt	2
-Iran	Ahvāz (Enghelab)	2
 Iran	Eslāmābād	2
 Hungary	Budapest (XIII. kerület)	2
 United States	Doral	2
@@ -523,7 +525,6 @@ The Netherlands	Amsterdam (Amsterdam-Zuid)	2
 Kazakhstan	Ekibastuz	2
 United States	Ogden	2
 United States	Redwood City	2
-Nigeria	Abuja	2
 United Kingdom	Wolverhampton	2
 Czechia	Veselí nad Lužnicí	2
 Germany	Eisenach	2
@@ -578,6 +579,7 @@ United States	Palos Verdes Estates	2
 Italy	Soci	2
 Iran	Arak	2
 United States	Asheville	2
+United States	Flatlands	2
 Vietnam	Quận Ba	2
 Singapore	Sembawang Estate	2
 Estonia	Tallinn (Lasnamäe linnaosa)	2
@@ -635,7 +637,6 @@ Kenya	Nairobi	1
 Thailand	Din Daeng (Khwaeng Din Daeng)	1
 China	Yanguan	1
 United States	St Louis	1
-United States	Chelsea	1
 Vietnam	Thành Phố Thủ Dầu Một	1
 Iran	Hashatjīn	1
 Iran	Tehrān (District 22)	1
@@ -647,7 +648,6 @@ Romania	Bacau	1
 Iran	Shahr-e Jadīd-e Lār	1
 Iran	Ahvāz (District 1)	1
 United States	Kalispell	1
-United States	Flatlands	1
 Iran	Gorgan	1
 Indonesia	Kutoarjo	1
 United States	Eagan	1
