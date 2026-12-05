@@ -4,7 +4,8 @@ Reads cache/valid.txt, resolves each server host to an IP, looks the IP up in
 the free DB-IP Lite city database (downloaded once, no account needed), and
 writes one file per country named with the full English country name
 (e.g. output/Germany.txt, output/United_States.txt).
-Also writes output/_summary.txt with counts per country and city.
+Also writes output/all-config.txt (a copy of every config from all country files)
+and output/_summary.txt with counts per country and city.
 
 Note: this locates the SERVER address in each config. For servers behind a CDN
 the real exit location can differ; that cannot be known without connecting.
@@ -32,6 +33,7 @@ OUT_DIR = ROOT / "output"
 DB_URL = "https://download.db-ip.com/free/dbip-city-lite-{ym}.mmdb.gz"
 WORKERS = 64
 UNKNOWN = "Unknown"
+ALL_FILE = "all-config.txt"
 
 
 def safe_name(name: str) -> str:
@@ -134,12 +136,14 @@ def main() -> None:
         old.unlink()  # drop countries that no longer have configs
     for country, items in by_country.items():
         (OUT_DIR / f"{safe_name(country)}.txt").write_text("\n".join(items) + "\n", encoding="utf-8")
+    everything = [line for c in sorted(by_country) for line in by_country[c]]
+    (OUT_DIR / ALL_FILE).write_text("\n".join(everything) + "\n", encoding="utf-8")
     summary = [f"{c}\t{n}" for c, n in sorted(
         ((k, len(v)) for k, v in by_country.items()), key=lambda x: -x[1])]
     summary.append("")
     summary += [f"{c}\t{city or '-'}\t{n}" for (c, city), n in cities.most_common()]
     (OUT_DIR / "_summary.txt").write_text("\n".join(summary) + "\n", encoding="utf-8")
-    print(f"{sum(len(v) for v in by_country.values())} configs in {len(by_country)} countries")
+    print(f"{len(everything)} configs in {len(by_country)} countries (also in {ALL_FILE})")
 
 
 if __name__ == "__main__":

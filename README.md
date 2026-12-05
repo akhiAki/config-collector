@@ -10,7 +10,7 @@ text file per country in `output/`. Runs entirely on GitHub Actions.
 |------|--------|-------|--------|
 | 1. Load + dedupe | `src/loader.py` | `sources.txt` | `cache/merged.txt` |
 | 2. Validate | `src/validator.py` | `cache/merged.txt` | `cache/valid.txt` |
-| 3. Classify | `src/geo.py` | `cache/valid.txt` | `output/<Country>.txt`, `output/_summary.txt` |
+| 3. Classify | `src/geo.py` | `cache/valid.txt` | `output/<Country>.txt`, `output/all-config.txt`, `output/_summary.txt` |
 | 4. Publish | `.github/workflows/collect.yml` | `output/` | commit to this repo |
 
 Supported protocols: vmess, vless, trojan, ss, hysteria2 (hy2), hysteria, tuic.
@@ -28,6 +28,13 @@ country name (spaces become underscores), for example:
 ```
 https://raw.githubusercontent.com/akhiAki/config-collector/main/output/Germany.txt
 https://raw.githubusercontent.com/akhiAki/config-collector/main/output/United_States.txt
+```
+
+`output/all-config.txt` holds a copy of every config from all the country files,
+in one file:
+
+```
+https://raw.githubusercontent.com/akhiAki/config-collector/main/output/all-config.txt
 ```
 
 `output/_summary.txt` lists how many configs each country and city has.
