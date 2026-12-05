@@ -10,7 +10,7 @@ text file per country in `output/`. Runs entirely on GitHub Actions.
 |------|--------|-------|--------|
 | 1. Load + dedupe | `src/loader.py` | `sources.txt` | `cache/merged.txt` |
 | 2. Validate | `src/validator.py` | `cache/merged.txt` | `cache/valid.txt` |
-| 3. Classify | `src/geo.py` | `cache/valid.txt` | `output/<CC>.txt`, `output/_summary.txt` |
+| 3. Classify | `src/geo.py` | `cache/valid.txt` | `output/<Country>.txt`, `output/_summary.txt` |
 | 4. Publish | `.github/workflows/collect.yml` | `output/` | commit to this repo |
 
 Supported protocols: vmess, vless, trojan, ss, hysteria2 (hy2), hysteria, tuic.
@@ -22,15 +22,16 @@ are ignored. Plain-text and base64 subscriptions both work.
 
 ## Use the results
 
-Each country file is a ready subscription link. Replace `CC` with a country code
-(for example `DE`, `US`, `NL`):
+Each country file is a ready subscription link, named with the full English
+country name (spaces become underscores), for example:
 
 ```
-https://raw.githubusercontent.com/akhiAki/config-collector/main/output/CC.txt
+https://raw.githubusercontent.com/akhiAki/config-collector/main/output/Germany.txt
+https://raw.githubusercontent.com/akhiAki/config-collector/main/output/United_States.txt
 ```
 
 `output/_summary.txt` lists how many configs each country and city has.
-`output/XX.txt` holds configs whose location is unknown.
+`output/Unknown.txt` holds configs whose location is unknown.
 
 ## Run it
 

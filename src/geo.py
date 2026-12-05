@@ -2,14 +2,17 @@
 
 Reads cache/valid.txt, resolves each server host to an IP, looks the IP up in
 the free DB-IP Lite city database (downloaded once, no account needed), and
-writes one file per country: output/<ISO>.txt  (e.g. output/DE.txt).
+writes one file per country named with the full English country name
+(e.g. output/Germany.txt, output/United_States.txt).
 Also writes output/_summary.txt with counts per country and city.
 
 Note: this locates the SERVER address in each config. For servers behind a CDN
 the real exit location can differ; that cannot be known without connecting.
 """
 import gzip
+import re
 import shutil
+import unicodedata
 import socket
 import sys
 from collections import Counter, defaultdict
@@ -28,6 +31,14 @@ DB = ROOT / "cache" / "dbip-city-lite.mmdb"
 OUT_DIR = ROOT / "output"
 DB_URL = "https://download.db-ip.com/free/dbip-city-lite-{ym}.mmdb.gz"
 WORKERS = 64
+UNKNOWN = "Unknown"
+
+
+def safe_name(name: str) -> str:
+    """'United States' -> 'United_States'; accents removed (safe for raw URLs)."""
+    name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    name = re.sub(r"[^A-Za-z0-9\-]+", "_", name).strip("_")
+    return name or UNKNOWN
 
 
 def ensure_db() -> None:
@@ -82,8 +93,9 @@ def make_lookup():
         try:
             rec = reader.get(ip) or {}
         except ValueError:
-            return "XX", ""
-        country = (rec.get("country") or {}).get("iso_code") or "XX"
+            return UNKNOWN, ""
+        c = rec.get("country") or {}
+        country = (c.get("names") or {}).get("en") or c.get("iso_code") or UNKNOWN
         city = ((rec.get("city") or {}).get("names") or {}).get("en", "")
         return country, city
 
@@ -121,7 +133,7 @@ def main() -> None:
     for old in OUT_DIR.glob("*.txt"):
         old.unlink()  # drop countries that no longer have configs
     for country, items in by_country.items():
-        (OUT_DIR / f"{country}.txt").write_text("\n".join(items) + "\n", encoding="utf-8")
+        (OUT_DIR / f"{safe_name(country)}.txt").write_text("\n".join(items) + "\n", encoding="utf-8")
     summary = [f"{c}\t{n}" for c, n in sorted(
         ((k, len(v)) for k, v in by_country.items()), key=lambda x: -x[1])]
     summary.append("")
