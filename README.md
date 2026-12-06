@@ -10,8 +10,9 @@ text file per country in `output/`. Runs entirely on GitHub Actions.
 |------|--------|-------|--------|
 | 1. Load + dedupe | `src/loader.py` | `sources.txt` | `cache/merged.txt` |
 | 2. Validate | `src/validator.py` | `cache/merged.txt` | `cache/valid.txt` |
-| 3. Classify | `src/geo.py` | `cache/valid.txt` | `output/<Country>.txt`, `output/all-config.txt`, `output/_summary.txt` |
-| 4. Publish | `.github/workflows/collect.yml` | `output/` | commit to this repo |
+| 3. Smart dedupe + liveness | `src/check.py` | `cache/valid.txt` | `cache/checked.txt` |
+| 4. Classify + export | `src/geo.py`, `src/export.py` | `cache/valid.txt` | the `output/` folder (see below) |
+| 5. Publish | `.github/workflows/collect.yml` | `output/` | commit to this repo |
 
 Supported protocols: vmess, vless, trojan, ss, hysteria2 (hy2), hysteria, tuic.
 
@@ -20,30 +21,30 @@ Supported protocols: vmess, vless, trojan, ss, hysteria2 (hy2), hysteria, tuic.
 Edit `sources.txt`: one raw-file URL per line, up to 30. Lines starting with `#`
 are ignored. Plain-text and base64 subscriptions both work.
 
-## Use the results
-
-Each country file is a ready subscription link, named with the full English
-country name (spaces become underscores), for example:
+## Output folder
 
 ```
-https://raw.githubusercontent.com/akhiAki/config-collector/main/output/Germany.txt
-https://raw.githubusercontent.com/akhiAki/config-collector/main/output/United_States.txt
+output/
+  all-config.txt           every config, in one file
+  Cloudflare.txt           servers behind Cloudflare (real location unknown)
+  README.md                statistics and a report on each source
+  countries/Germany.txt    one file per country (full English name, _ for spaces)
+  protocols/vless.txt      one file per protocol
+  limited/all-config.txt   at most 1000 configs, spread across countries
 ```
 
-`output/all-config.txt` holds a copy of every config from all the country files,
-in one file:
+Every config is renamed to `Country - City - Number` (Cloudflare ones to
+`Cloudflare - Number`). Subscription link pattern:
 
 ```
+https://raw.githubusercontent.com/akhiAki/config-collector/main/output/countries/Germany.txt
 https://raw.githubusercontent.com/akhiAki/config-collector/main/output/all-config.txt
 ```
-
-`output/_summary.txt` lists how many configs each country and city has.
-`output/Unknown.txt` holds configs whose location is unknown.
 
 ## Run it
 
 - **On GitHub:** Actions tab, "Collect configs", "Run workflow". It also runs
-  every 6 hours once the workflow is on the default branch.
+  once a day (03:00 UTC) once the workflow is on the default branch.
 - **On your computer:**
   ```
   pip install -r requirements.txt
@@ -55,7 +56,7 @@ https://raw.githubusercontent.com/akhiAki/config-collector/main/output/all-confi
 ```
 sources.txt            subscription URLs
 requirements.txt       Python dependencies
-src/                   loader.py, validator.py, geo.py
+src/                   loader.py, validator.py, check.py, geo.py, export.py
 output/                generated country files (committed by the workflow)
 cache/                 temporary files and the GeoIP database (not committed)
 .github/workflows/     collect.yml
@@ -63,10 +64,16 @@ cache/                 temporary files and the GeoIP database (not committed)
 
 ## Notes and limits
 
-- Validation checks the **format** only. It does not test whether a server is online.
+- Validation checks the **format**. Then each unique TCP server gets one short
+  connection test (3 s). UDP-based protocols (hysteria, hysteria2, tuic) are kept
+  untested. An open port does not prove the proxy works, and servers that block
+  GitHub's IP ranges may look dead. Set `SKIP_LIVENESS: "1"` in the workflow to
+  turn the test off.
+- Smart dedupe treats configs with the same server, port, credentials and settings
+  as duplicates even if their names differ.
 - The country is where the **server address** is located (DB-IP Lite database).
   Servers behind a CDN can exit elsewhere.
-- Branches: `develop-cloud` for new work, then `develop`, then `main`.
+- Servers behind Cloudflare are listed separately, not in country files.
 
 ## Troubleshooting
 
