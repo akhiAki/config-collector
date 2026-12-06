@@ -6,6 +6,7 @@ Validation and geo-sorting come in later tasks.
 """
 import base64
 import binascii
+import json
 import sys
 from pathlib import Path
 
@@ -66,12 +67,15 @@ def main() -> None:
     if not urls:
         sys.exit("sources.txt has no URLs yet.")
     all_lines: list[str] = []
+    by_source: dict[str, list[str]] = {}
     for url in urls:
         got = fetch(url)
         print(f"[ok] {len(got):>6} lines  {url}")
+        by_source[url] = dedupe(got)
         all_lines.extend(got)
     unique = dedupe(all_lines)
     OUT.parent.mkdir(exist_ok=True)
+    (OUT.parent / "by_source.json").write_text(json.dumps(by_source), encoding="utf-8")
     OUT.write_text("\n".join(unique) + "\n", encoding="utf-8")
     print(f"total {len(all_lines)} -> unique {len(unique)} -> {OUT}")
 

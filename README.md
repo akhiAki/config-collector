@@ -29,6 +29,7 @@ output/
   Cloudflare.txt           servers behind Cloudflare (real location unknown)
   README.md                statistics and a report on each source
   countries/Germany.txt    one file per country (full English name, _ for spaces)
+  countries/Others.txt     countries with fewer than 20 configs, together
   protocols/vless.txt      one file per protocol
   limited/all-config.txt   at most 1000 configs, spread across countries
 ```

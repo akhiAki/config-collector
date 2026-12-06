@@ -4,7 +4,7 @@ output/
   all-config.txt         every config (renamed), Cloudflare ones included
   Cloudflare.txt         configs whose server IP belongs to Cloudflare
   README.md              statistics + sources report
-  countries/<Country>.txt
+  countries/<Country>.txt  (countries with < MIN_COUNTRY configs: countries/Others.txt)
   protocols/<protocol>.txt
   limited/all-config.txt at most LIMIT configs, spread across countries
 
@@ -30,6 +30,7 @@ from validator import _b64
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "output"
 LIMIT = 1000
+MIN_COUNTRY = 20   # countries with fewer configs go into countries/Others.txt
 UNKNOWN = "Unknown"
 CF_LABEL = "Cloudflare"
 
@@ -129,6 +130,8 @@ def write_output(records: list, by_source: dict, valid_set: set, stats: dict | N
 
     for r in records:
         r["label"] = CF_LABEL if is_cf(r["ip"]) else r["country"]
+        # "Frankfurt am Main (Innenstadt I)" -> "Frankfurt am Main"
+        r["city"] = re.sub(r"\s*\([^)]*\)", "", r["city"]).strip()
     records.sort(key=lambda r: (r["label"], r["city"], r["host"], r["port"]))
 
     counter, groups, protocols, cities = Counter(), defaultdict(list), defaultdict(list), Counter()
@@ -151,8 +154,13 @@ def write_output(records: list, by_source: dict, valid_set: set, stats: dict | N
     if CF_LABEL in groups:
         _write(OUT_DIR / "Cloudflare.txt", groups[CF_LABEL])
     countries = {k: v for k, v in groups.items() if k != CF_LABEL}
-    for k, v in countries.items():
+    big = {k: v for k, v in countries.items() if len(v) >= MIN_COUNTRY}
+    small = {k: v for k, v in countries.items() if len(v) < MIN_COUNTRY}
+    for k, v in big.items():
         _write(OUT_DIR / "countries" / f"{safe_name(k)}.txt", v)
+    others = [x for k in sorted(small) for x in small[k]]
+    if others:
+        _write(OUT_DIR / "countries" / "Others.txt", others)
     for k, v in protocols.items():
         _write(OUT_DIR / "protocols" / f"{k}.txt", v)
     limited = spread(groups, LIMIT)
@@ -181,8 +189,13 @@ def write_output(records: list, by_source: dict, valid_set: set, stats: dict | N
     for k, v in sorted(protocols.items(), key=lambda x: -len(x[1])):
         md.append(f"| {k} | {len(v)} | [{k}.txt]({RAW}/protocols/{k}.txt) |")
     md += ["", "## Countries", "", "| Country | Configs | File |", "|---|---:|---|"]
-    for k, v in sorted(countries.items(), key=lambda x: -len(x[1])):
+    for k, v in sorted(big.items(), key=lambda x: -len(x[1])):
         md.append(f"| {k} | {len(v)} | [{safe_name(k)}.txt]({RAW}/countries/{safe_name(k)}.txt) |")
+    if others:
+        md.append(f"| Others ({len(small)} countries) | {len(others)} | "
+                  f"[Others.txt]({RAW}/countries/Others.txt) |")
+        md += ["", f"Others holds countries with fewer than {MIN_COUNTRY} configs: "
+               + ", ".join(f"{k} ({len(small[k])})" for k in sorted(small)) + "."]
     md += ["", "## Top cities", "", "| Country | City | Configs |", "|---|---|---:|"]
     for (c, city), n in cities.most_common(15):
         md.append(f"| {c} | {city} | {n} |")
