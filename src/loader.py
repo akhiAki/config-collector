@@ -1,13 +1,14 @@
 """Task 2: load all sources, merge, dedupe.
 
-Reads URLs from sources.txt, downloads each one, decodes base64 subscriptions,
-removes blank/comment lines and exact duplicates, and writes cache/merged.txt.
-Validation and geo-sorting come in later tasks.
+Reads URLs from sources.txt, downloads them in parallel (one retry each), decodes
+base64 subscriptions, removes blank/comment lines and exact duplicates, and writes
+cache/merged.txt plus cache/by_source.json (lines per source, for the sources report).
 """
 import base64
 import binascii
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
@@ -16,6 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "sources.txt"
 OUT = ROOT / "cache" / "merged.txt"
 TIMEOUT = 30
+WORKERS = 8
+HEADERS = {"User-Agent": "config-collector"}
 
 
 def read_sources(path: Path = SOURCES) -> list[str]:
@@ -49,13 +52,16 @@ def split_lines(text: str) -> list[str]:
 
 
 def fetch(url: str) -> list[str]:
-    try:
-        resp = requests.get(url, timeout=TIMEOUT)
-        resp.raise_for_status()
-    except requests.RequestException as exc:
-        print(f"[skip] {url} -> {exc}", file=sys.stderr)
-        return []
-    return split_lines(resp.text)
+    error = None
+    for _ in range(2):  # one retry
+        try:
+            resp = requests.get(url, timeout=TIMEOUT, headers=HEADERS)
+            resp.raise_for_status()
+            return split_lines(resp.text)
+        except requests.RequestException as exc:
+            error = exc
+    print(f"[skip] {url} -> {error}", file=sys.stderr)
+    return []
 
 
 def dedupe(lines: list[str]) -> list[str]:
@@ -66,10 +72,11 @@ def main() -> None:
     urls = read_sources()
     if not urls:
         sys.exit("sources.txt has no URLs yet.")
+    with ThreadPoolExecutor(WORKERS) as pool:
+        results = list(pool.map(fetch, urls))  # keeps the order of sources.txt
     all_lines: list[str] = []
     by_source: dict[str, list[str]] = {}
-    for url in urls:
-        got = fetch(url)
+    for url, got in zip(urls, results):
         print(f"[ok] {len(got):>6} lines  {url}")
         by_source[url] = dedupe(got)
         all_lines.extend(got)

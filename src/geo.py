@@ -1,11 +1,11 @@
 """Resolve each config's server to an IP, locate it, and write the output folder.
 
 Reads cache/checked.txt (and cache/by_source.json for the sources report), looks IPs
-up in the free DB-IP Lite city database (downloaded once, no account needed), and
+up in the free DB-IP Lite city and ASN databases (downloaded once, no account), and
 hands the result to export.py, which writes everything under output/.
 
-Note: this locates the SERVER address in each config. For servers behind a CDN
-the real exit location can differ; Cloudflare ones are separated in export.py.
+Note: this locates the SERVER address in each config. For servers behind a CDN the
+real location can differ; export.py separates Cloudflare and other CDNs.
 """
 import gzip
 import json
@@ -23,52 +23,52 @@ from validator import validate  # noqa: E402
 from export import UNKNOWN, write_output  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-VALID = ROOT / "cache" / "valid.txt"
-CHECKED = ROOT / "cache" / "checked.txt"
-STATS = ROOT / "cache" / "stats.json"
-DB = ROOT / "cache" / "dbip-city-lite.mmdb"
-DB_URL = "https://download.db-ip.com/free/dbip-city-lite-{ym}.mmdb.gz"
+CACHE = ROOT / "cache"
+VALID = CACHE / "valid.txt"
+CHECKED = CACHE / "checked.txt"
+STATS = CACHE / "stats.json"
+CITY_DB = CACHE / "dbip-city-lite.mmdb"
+ASN_DB = CACHE / "dbip-asn-lite.mmdb"
+DB_URL = "https://download.db-ip.com/free/dbip-{kind}-lite-{ym}.mmdb.gz"
 WORKERS = 64
 
 
-def ensure_db() -> None:
-    if DB.exists():
-        return
-    DB.parent.mkdir(exist_ok=True)
+def ensure_db(kind: str, path: Path, required: bool = True) -> bool:
+    """Download a DB-IP Lite database if missing. Returns True when it is available."""
+    if path.exists():
+        return True
+    path.parent.mkdir(exist_ok=True)
     now = datetime.now(timezone.utc)
-    months = [now.strftime("%Y-%m")]
-    prev = (now.replace(day=1) - timedelta(days=1))
-    months.append(prev.strftime("%Y-%m"))  # fallback if this month is not out yet
-    for ym in months:
-        url = DB_URL.format(ym=ym)
+    prev = now.replace(day=1) - timedelta(days=1)  # fallback if this month is not out yet
+    for ym in (now.strftime("%Y-%m"), prev.strftime("%Y-%m")):
+        url = DB_URL.format(kind=kind, ym=ym)
         try:
             r = requests.get(url, stream=True, timeout=120)
             r.raise_for_status()
         except requests.RequestException as exc:
             print(f"[db] {url} -> {exc}", file=sys.stderr)
             continue
-        gz = DB.with_suffix(".gz")
+        gz = path.with_suffix(".gz")
         with open(gz, "wb") as f:
             shutil.copyfileobj(r.raw, f)
-        with gzip.open(gz, "rb") as src, open(DB, "wb") as dst:
+        with gzip.open(gz, "rb") as src, open(path, "wb") as dst:
             shutil.copyfileobj(src, dst)
         gz.unlink()
         print(f"[db] downloaded {url}")
-        return
-    sys.exit("Could not download the DB-IP database.")
+        return True
+    if required:
+        sys.exit(f"Could not download the DB-IP {kind} database.")
+    print(f"[db] {kind} database not available; continuing without it.", file=sys.stderr)
+    return False
 
 
 def resolve(host: str) -> str | None:
-    try:
-        socket.inet_pton(socket.AF_INET, host)
-        return host
-    except OSError:
-        pass
-    try:
-        socket.inet_pton(socket.AF_INET6, host)
-        return host
-    except OSError:
-        pass
+    for family in (socket.AF_INET, socket.AF_INET6):
+        try:
+            socket.inet_pton(family, host)
+            return host
+        except OSError:
+            pass
     try:
         return socket.getaddrinfo(host, None, proto=socket.IPPROTO_TCP)[0][4][0]
     except OSError:
@@ -76,18 +76,26 @@ def resolve(host: str) -> str | None:
 
 
 def make_lookup():
+    """Return lookup(ip) -> (country name, city, ISO code, network/provider name)."""
     import maxminddb  # imported here so tests run without the package
-    reader = maxminddb.open_database(str(DB))
+    city_reader = maxminddb.open_database(str(CITY_DB))
+    asn_reader = maxminddb.open_database(str(ASN_DB)) if ASN_DB.exists() else None
 
     def lookup(ip: str):
         try:
-            rec = reader.get(ip) or {}
+            rec = city_reader.get(ip) or {}
         except ValueError:
-            return UNKNOWN, ""
+            return UNKNOWN, "", "", ""
         c = rec.get("country") or {}
         country = (c.get("names") or {}).get("en") or c.get("iso_code") or UNKNOWN
         city = ((rec.get("city") or {}).get("names") or {}).get("en", "")
-        return country, city
+        org = ""
+        if asn_reader is not None:
+            try:
+                org = (asn_reader.get(ip) or {}).get("autonomous_system_organization") or ""
+            except ValueError:
+                pass
+        return country, city, c.get("iso_code") or "", org
 
     return lookup
 
@@ -107,9 +115,10 @@ def classify(lines, resolver, lookup):
         ip = ips.get(info["host"])
         if not ip:
             continue  # host does not resolve
-        country, city = lookup(ip)
+        country, city, iso, org = lookup(ip)
         records.append({"line": line, "proto": info["proto"], "host": info["host"],
-                        "port": info["port"], "ip": ip, "country": country, "city": city})
+                        "port": info["port"], "ip": ip, "country": country, "city": city,
+                        "iso": iso, "org": org})
     return records
 
 
@@ -117,11 +126,11 @@ def main() -> None:
     src = CHECKED if CHECKED.exists() else VALID
     if not src.exists():
         sys.exit("cache/checked.txt not found. Run src/validator.py and src/check.py first.")
-    ensure_db()
+    ensure_db("city", CITY_DB)
+    ensure_db("asn", ASN_DB, required=False)
     lines = src.read_text(encoding="utf-8").splitlines()
-    cache = ROOT / "cache"
-    by_source = json.loads((cache / "by_source.json").read_text(encoding="utf-8")) \
-        if (cache / "by_source.json").exists() else {}
+    by_source = json.loads((CACHE / "by_source.json").read_text(encoding="utf-8")) \
+        if (CACHE / "by_source.json").exists() else {}
     valid_set = {x.strip() for x in VALID.read_text(encoding="utf-8").splitlines()} \
         if VALID.exists() else set()
     stats = json.loads(STATS.read_text(encoding="utf-8")) if STATS.exists() else None

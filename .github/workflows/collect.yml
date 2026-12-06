@@ -4,15 +4,12 @@ on:
   schedule:
     - cron: "0 3 * * *"        # once a day at 03:00 UTC
   workflow_dispatch:            # manual "Run workflow" button
-  push:
-    branches: [develop-cloud]   # test runs while developing
-    paths: ["src/**", "sources.txt", "requirements.txt", ".github/workflows/collect.yml"]
 
 permissions:
-  contents: write               # needed to commit output/ back to the repo
+  contents: write               # needed to publish the data branch
 
 concurrency:
-  group: collect-${{ github.ref }}
+  group: collect
   cancel-in-progress: false
 
 jobs:
@@ -29,13 +26,31 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Cache GeoIP database (refreshed monthly)
+      - name: Run tests
+        run: python -m unittest discover -s tests
+
+      - name: Load previous state (from the data branch)
+        run: |
+          mkdir -p cache/state
+          if git fetch --depth=1 origin data; then
+            for f in failures.json previous.json history.csv sources.json; do
+              git show "FETCH_HEAD:_state/$f" > "cache/state/$f" 2>/dev/null || rm -f "cache/state/$f"
+            done
+            echo "State loaded."
+          else
+            echo "No data branch yet (first run)."
+          fi
+
+      - name: Month for the GeoIP cache
         id: month
         run: echo "ym=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/cache@v4
+      - name: Cache GeoIP databases (refreshed monthly)
+        uses: actions/cache@v4
         with:
-          path: cache/dbip-city-lite.mmdb
+          path: |
+            cache/dbip-city-lite.mmdb
+            cache/dbip-asn-lite.mmdb
           key: dbip-${{ steps.month.outputs.ym }}
 
       - name: Load and dedupe
@@ -49,24 +64,20 @@ jobs:
           SKIP_LIVENESS: "0"   # set to "1" to skip the connection tests
         run: python src/check.py
 
-      - name: Classify by country
+      - name: Classify and write output
         run: python src/geo.py
 
-      - name: Commit results
+      - name: Publish to the data branch (history is reset every run)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          rm -rf /tmp/pub && mkdir /tmp/pub
+          cp -r output/. /tmp/pub/
+          cd /tmp/pub
+          git init -q -b data
           git config user.name "config-collector-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add output
-          if git diff --cached --quiet; then
-            echo "No changes to commit."
-            exit 0
-          fi
-          git commit -m "chore: update configs $(date -u +%Y-%m-%dT%H:%MZ)"
-          # Someone may have pushed while this run was working: rebase and retry.
-          for i in 1 2 3 4 5; do
-            git pull --rebase origin "$GITHUB_REF_NAME" && git push && exit 0
-            echo "Push failed (attempt $i), retrying..."
-            git rebase --abort 2>/dev/null || true
-            sleep $((i * 5))
-          done
-          echo "Could not push after 5 attempts." && exit 1
+          git add -A
+          git commit -q -m "Update $(date -u +%Y-%m-%dT%H:%MZ)"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git push --force origin data
