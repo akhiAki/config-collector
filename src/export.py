@@ -25,12 +25,13 @@ from urllib.parse import quote
 
 import requests
 
+from check import canonical_key
 from validator import _b64
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "output"
 LIMIT = 1000
-MIN_COUNTRY = 20   # countries with fewer configs go into countries/Others.txt
+MIN_COUNTRY = 20  # countries with fewer configs go into countries/Others.txt
 UNKNOWN = "Unknown"
 CF_LABEL = "Cloudflare"
 
@@ -100,17 +101,20 @@ def spread(groups: dict, limit: int) -> list:
 
 
 def sources_table(by_source: dict, valid_set: set, final_set: set) -> list:
+    """Per-source report. Duplicates are matched by canonical key, so a config that
+    only differs by name in two sources counts for BOTH (no first-source bias)."""
+    keys = {url: {canonical_key(x) for x in lines} for url, lines in by_source.items()}
+    final_keys = {canonical_key(x) for x in final_set}
     seen_in = Counter()
-    for lines in by_source.values():
-        seen_in.update(set(lines))
+    for ks in keys.values():
+        seen_in.update(ks & final_keys)
     rows = []
     for url, lines in by_source.items():
         s = set(lines)
-        total, valid = len(s), len(s & valid_set)
-        usable = s & final_set
-        unique = sum(1 for x in usable if seen_in[x] == 1)
-        flag = "failed or empty" if total == 0 else ("no unique configs" if unique == 0 else "")
-        rows.append((unique, len(usable), valid, total, url, flag))
+        usable = keys[url] & final_keys
+        unique = sum(1 for k in usable if seen_in[k] == 1)
+        flag = "failed or empty" if not s else ("no unique configs" if unique == 0 else "")
+        rows.append((unique, len(usable), len(s & valid_set), len(s), url, flag))
     rows.sort(reverse=True)
     out = ["| Source | Lines | Valid | Usable | Unique | Note |", "|---|---:|---:|---:|---:|---|"]
     for unique, usable, valid, total, url, flag in rows:
@@ -200,7 +204,8 @@ def write_output(records: list, by_source: dict, valid_set: set, stats: dict | N
     for (c, city), n in cities.most_common(15):
         md.append(f"| {c} | {city} | {n} |")
     md += ["", "## Sources", "",
-           "Sorted by unique configs (found in no other source). *Usable* = valid and located.",
+           "Sorted by unique configs (alive and found in no other source). *Usable* = alive and located; "
+           "configs that differ only by name count as the same config.",
            ""] + sources_table(by_source, valid_set, {r["line"] for r in records})
     _write(OUT_DIR / "README.md", md)
     print(f"{len(everything)} configs, {len(countries)} countries, "
